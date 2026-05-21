@@ -126,7 +126,10 @@ const displayValue = computed(() => {
 				// leave as-is if not a valid big integer string
 			}
 		} else if (props.type === 'float' || props.type === 'decimal') {
-			value = n(parseFloat(value));
+			// Force '.' as decimal separator for decimal/float types,
+			// regardless of the browser locale (e.g. nl-BE uses ',')
+			const num = parseFloat(String(value));
+			value = isNaN(num) ? String(value) : String(num);
 		} else if (['string', 'text'].includes(props.type)) {
 			value = formatTitle(value);
 		} else {
